@@ -1,6 +1,6 @@
 
 
-Uploading portfolio_live_demo.mp4…
+
 
 # VERDICT — Vulnerability Prioritization, Attack-Path & Act 854 Simulator
 
@@ -21,7 +21,11 @@ VERDICT/
 ├── data/findings.js    # 8 synthetic findings, bank topology, and 4 defense switches
 ├── js/riskEngine.js    # Transparent risk math & Malaysia Act 854 compliance engine
 └── js/app.js           # Interactive UI controller, attack playback, and brief exporter
-```
+`
+
+https://github.com/user-attachments/assets/b05d38cc-d499-4bd7-a385-f4769fb145bc
+
+``
 
 ## Live Demo & Local Run
 - **Live Demo:** https://cqy2682.github.io/VERDICT/
