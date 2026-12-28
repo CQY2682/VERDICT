@@ -1,3 +1,6 @@
+(function () {
+  "use strict";
+
 /**
  * VERDICT — Interactive UI Controller
  * Manages finding selection, Naive CVSS vs. True Risk ranking,
@@ -5,14 +8,15 @@
  * and 1-click Executive Client Brief export.
  */
 
-import {
+const {
   BANK_PROFILE,
   DEFENSE_SWITCHES,
   FINDINGS,
   TOPOLOGY_EDGES,
-  TOPOLOGY_NODES
-} from "../data/findings.js";
-import { computeBankPosture, rankFindings } from "./riskEngine.js";
+  TOPOLOGY_NODES,
+  computeBankPosture,
+  rankFindings
+} = window.VERDICT;
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -62,7 +66,7 @@ const el = {
   detailSummary: document.getElementById("detail-summary"),
   btnMarkTp: document.getElementById("btn-mark-tp"),
   btnMarkFp: document.getElementById("btn-mark-fp"),
-  detailHook: document.getElementById("detail-interview-hook"),
+  detailHook: document.getElementById("detail-analyst-note"),
   detailRiskTotal: document.getElementById("detail-risk-total"),
   detailMathGrid: document.getElementById("detail-math-grid"),
   detailFormulaLine: document.getElementById("detail-formula-line"),
@@ -472,7 +476,7 @@ function renderDrawer(selected) {
   }`;
 
   el.detailSummary.textContent = selected.summary;
-  el.detailHook.textContent = `Analyst takeaway: ${selected.interviewHook}`;
+  el.detailHook.textContent = `Analyst takeaway: ${selected.analystNote}`;
 
   el.btnMarkTp.className = `triage-btn${!selected.isFalsePositive ? " is-active-tp" : ""}`;
   el.btnMarkFp.className = `triage-btn${selected.isFalsePositive ? " is-active-fp" : ""}`;
@@ -689,3 +693,5 @@ el.btnDownloadBrief.addEventListener("click", () => {
 
 // Initial render
 renderAll();
+
+})();

@@ -1,3 +1,6 @@
+(function () {
+  "use strict";
+
 /**
  * VERDICT — Synthetic Security Dataset for Amanah Digital Bank MY
  *
@@ -6,7 +9,7 @@
  * Act 2024 (Act 854) NCII reporting walkthroughs.
  */
 
-export const BANK_PROFILE = {
+const BANK_PROFILE = {
   name: "Amanah Digital Bank MY",
   sector: "Banking & Finance (NCII Sector)",
   jurisdiction: "Malaysia — NACSA / BNM RMiT",
@@ -18,7 +21,7 @@ export const BANK_PROFILE = {
  * Four realistic defense controls users can toggle live during simulation.
  * Each switch directly changes attack path outcomes, risk scores, and Act 854 triggers.
  */
-export const DEFENSE_SWITCHES = [
+const DEFENSE_SWITCHES = [
   {
     id: "waf",
     name: "WAF & input validation",
@@ -56,7 +59,7 @@ export const DEFENSE_SWITCHES = [
 /**
  * Playable SVG topology of Amanah Digital Bank MY (viewBox: 0 0 820 380).
  */
-export const TOPOLOGY_NODES = [
+const TOPOLOGY_NODES = [
   { id: "internet", label: "Public internet", sub: "External adversary", zone: "external", x: 78, y: 190 },
   { id: "gateway", label: "API gateway & WAF", sub: "Edge TLS / routing", zone: "dmz", x: 235, y: 115 },
   { id: "portal", label: "Retail & SME portal", sub: "Web / brochure edge", zone: "dmz", x: 235, y: 265 },
@@ -68,7 +71,7 @@ export const TOPOLOGY_NODES = [
   { id: "tools", label: "Internal tool broker", sub: "Refunds & PII APIs", zone: "core", x: 645, y: 212, isNcii: true }
 ];
 
-export const TOPOLOGY_EDGES = [
+const TOPOLOGY_EDGES = [
   { from: "internet", to: "gateway" },
   { from: "internet", to: "portal" },
   { from: "gateway", to: "payments" },
@@ -89,7 +92,7 @@ export const TOPOLOGY_EDGES = [
  * - Infra / VM (including a CVSS 9.8 "trap" & a deliberate False Positive)
  * - Agentic AI (OWASP GenAI LLM & Agentic Top 10:2026)
  */
-export const FINDINGS = [
+const FINDINGS = [
   {
     id: "F-01",
     title: "SQL injection on corporate SME onboarding form",
@@ -117,7 +120,7 @@ export const FINDINGS = [
       { node: "ledger", detail: "Time-based & UNION extraction reads SME customer accounts from Core Ledger replica." }
     ],
     summary: "Direct internet-facing SQL injection in the SME onboarding endpoint allows unauthenticated extraction of corporate banking records.",
-    interviewHook: "Even though its CVSS (8.6) is lower than the 9.8 print spooler bug, this is #1 in true risk because it is internet-facing, has an active PoC, and directly hits NCII banking records.",
+    analystNote: "Even though its CVSS (8.6) is lower than the 9.8 print spooler bug, this is #1 in true risk because it is internet-facing, has an active PoC, and directly hits NCII banking records.",
     remediation: "Replace string concatenation with parameterized prepared statements; enforce strict alphanumeric schema validation and WAF blocking at the API Gateway.",
     evidenceLog: `POST /api/v2/sme/onboard HTTP/1.1
 Host: sme.amanahbank.my
@@ -156,7 +159,7 @@ X-Trace-Id: adb-9f14c02
       { node: "ledger", detail: "Core Ledger returns another customer's DuitNow transfer history and recipient details." }
     ],
     summary: "Any logged-in retail customer can iterate numeric account IDs to read other customers' banking transactions.",
-    interviewHook: "Highlights why WAF alone is only partial mitigation for business-logic flaws like BOLA—you must enforce object-level authorization in the API code.",
+    analystNote: "Highlights why WAF alone is only partial mitigation for business-logic flaws like BOLA—you must enforce object-level authorization in the API code.",
     remediation: "Derive account ownership strictly from the signed server-side session/JWT subject claim; replace sequential IDs with opaque UUIDs.",
     evidenceLog: `GET /api/v2/transfers?accountId=10440982 HTTP/1.1
 Host: api.amanahbank.my
@@ -192,7 +195,7 @@ HTTP/1.1 200 OK
       { node: "ledger", detail: "Sensitive applicant PII and fee adjustment commit to banking backend without officer approval." }
     ],
     summary: "Untrusted customer PDFs can hijack the AI Loan Copilot to trigger privileged internal banking tools without human review.",
-    interviewHook: "Shows modern Agentic AI red teaming: the vulnerability is not a bad regex—it is mixing untrusted document data with autonomous write tools.",
+    analystNote: "Shows modern Agentic AI red teaming: the vulnerability is not a bad regex—it is mixing untrusted document data with autonomous write tools.",
     remediation: "Separate data from instructions, strip hidden PDF layers, restrict the copilot to read-only summarization, and enforce deterministic human-in-the-loop approval for all write tools.",
     evidenceLog: `[PDF-EXTRACT] file=salary_slip_jan2027.pdf hidden_text_detected=true
 > Hidden payload (1pt #FFFFFF on #FFFFFF):
@@ -228,7 +231,7 @@ HTTP/1.1 200 OK
       { node: "ledger", detail: "Agent reads bulk KYC records outside the single ticket scope." }
     ],
     summary: "The internal AI copilot runs with a shared read-write service token instead of per-task least-privilege read-only views.",
-    interviewHook: "Directly connects traditional IAM least privilege to Agentic AI governance—if an agent only summarizes tickets, it must never hold write or bulk-export DB credentials.",
+    analystNote: "Directly connects traditional IAM least privilege to Agentic AI governance—if an agent only summarizes tickets, it must never hold write or bulk-export DB credentials.",
     remediation: "Replace shared admin service token with short-lived, task-scoped read-only credentials and strict tool parameter allowlists.",
     evidenceLog: `[IAM-AUDIT] principal=svc_ai_copilot_prod
 granted_roles: ["core_ledger_rw", "kyc_pii_export", "refund_execute"]
@@ -260,7 +263,7 @@ risk_note: Blast radius spans 1.2M retail records if prompt or tool call drifts.
       { node: "ledger", detail: "Attacker reuses forwarded agent socket to authenticate directly to Core Ledger DB host." }
     ],
     summary: "A moderate CVSS (7.2) internal bastion misconfiguration acts as a direct bridge from the DMZ into the Core Banking database.",
-    interviewHook: "Shows why infrastructure chaining matters: a CVSS 7.2 pivot path into the Core Ledger is far more dangerous than a CVSS 9.8 bug stuck on an air-gapped printer VLAN.",
+    analystNote: "Shows why infrastructure chaining matters: a CVSS 7.2 pivot path into the Core Ledger is far more dangerous than a CVSS 9.8 bug stuck on an air-gapped printer VLAN.",
     remediation: "Set AllowAgentForwarding no in sshd_config, enforce short-lived SSH certificates, and block DMZ-to-bastion SSH via micro-segmentation.",
     evidenceLog: `$ sshd -T | grep -E "allowagentforwarding|permitrootlogin"
 allowagentforwarding yes
@@ -294,7 +297,7 @@ u_str LISTEN 0 128 /tmp/ssh-XXXX91aB/agent.4812 (owner: dba_ops -> core-ledger-0
       { node: "print", detail: "Service reaches only non-critical statement printer queue; zero route to Core Ledger or NCII." }
     ],
     summary: "Classic CVSS 9.8 prioritization trap: critical base score on paper, but isolated on a back-office print VLAN with zero internet exposure and zero path to banking data.",
-    interviewHook: "In Naive CVSS Order this sits at #1 and wastes emergency patching hours. In True Risk Order it drops to #6 so the team fixes internet-facing SQLi, BOLA, and Agentic AI flaws first.",
+    analystNote: "In Naive CVSS Order this sits at #1 and wastes emergency patching hours. In True Risk Order it drops to #6 so the team fixes internet-facing SQLi, BOLA, and Agentic AI flaws first.",
     remediation: "Schedule remediation in the standard 30-day patch window; do not trigger emergency downtime ahead of internet-exposed NCII vulnerabilities.",
     evidenceLog: `[QUALYS-VMDR] QID-38912 | Severity: 5 | CVSSv3: 9.8 (Critical)
 Host: prn-backoffice-02.vlan90.local (10.90.4.18)
@@ -325,7 +328,7 @@ Host: prn-backoffice-02.vlan90.local (10.90.4.18)
       { node: "gateway", detail: "Manual package verification confirms Red Hat security backport is already installed—exploit fails." }
     ],
     summary: "Automated scanner raised a CVSS 9.1 alert from banner matching alone, but RHEL 9.4 already backported the security fix. Inspect the evidence and mark it False Positive.",
-    interviewHook: "Proves real VA/VAPT maturity (like Condition Zebra reporting): never copy-paste raw scanner output to a client—verify package backports and remove false positives before reporting.",
+    analystNote: "Demonstrates real VA/VAPT maturity: never copy-paste raw scanner output to a client—verify package backports and remove false positives before reporting.",
     remediation: "Mark as False Positive with RPM changelog evidence attached; enable authenticated scanning in Qualys VMDR to avoid banner-only noise.",
     evidenceLog: `[SCANNER-ALERT] Banner matched "OpenSSL/3.0.7" -> flagged CVE-2024-XXXX (CVSS 9.1)
 
@@ -360,7 +363,7 @@ Verdict: Confirmed FALSE POSITIVE — do not escalate to client.`
       { node: "portal", detail: "Response omits Content-Security-Policy and Strict-Transport-Security headers (no auth/session data)." }
     ],
     summary: "Low-impact hygiene finding on a static marketing brochure subdomain with no logins, cookies, or banking APIs.",
-    interviewHook: "Good baseline hygiene item for routine hardening backlog—clearly separated from urgent NCII banking risks.",
+    analystNote: "Good baseline hygiene item for routine hardening backlog—clearly separated from urgent NCII banking risks.",
     remediation: "Inject standard HSTS, Content-Security-Policy, and Referrer-Policy response headers at the edge proxy.",
     evidenceLog: `HEAD https://promo.amanahbank.my/raya-2027 HTTP/1.1
 
@@ -372,3 +375,12 @@ Content-Type: text/html
 [NOTE] Static marketing page only — zero auth cookies or customer PII.`
   }
 ];
+
+  window.VERDICT = Object.assign(window.VERDICT || {}, {
+    BANK_PROFILE,
+    DEFENSE_SWITCHES,
+    TOPOLOGY_NODES,
+    TOPOLOGY_EDGES,
+    FINDINGS
+  });
+})();

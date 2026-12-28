@@ -966,7 +966,7 @@ body {
   color: var(--text-primary);
 }
 
-.interview-note {
+.analyst-note {
   margin: 0;
   padding: 9px 10px;
   background: var(--bg-subtle);

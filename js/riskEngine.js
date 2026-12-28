@@ -1,9 +1,11 @@
+(function () {
+  "use strict";
+
 /**
  * VERDICT — Transparent Risk & Malaysia Act 854 Prioritization Engine
  *
- * Intentionally concise (~100 lines of logic) so a cybersecurity candidate can
- * explain every single multiplier, mitigation rule, and compliance trigger
- * clearly during a 2–3 minute technical interview.
+ * Transparent, concise scoring logic (~120 lines) covering exposure, NCII asset
+ * criticality, exploitability, control mitigation, and Act 854 triggers.
  */
 
 const EXPOSURE_MULTIPLIER = {
@@ -28,7 +30,7 @@ const EXPLOITABILITY_MULTIPLIER = {
 /**
  * Evaluate a single finding given active Defense Switches and analyst triage state.
  */
-export function evaluateFinding(finding, activeSwitches, triageMap) {
+function evaluateFinding(finding, activeSwitches, triageMap) {
   const isFalsePositive = triageMap[finding.id] === "false_positive";
 
   // Check which active defense switches mitigate this finding
@@ -143,7 +145,7 @@ function riskToSeverity(score, status) {
  * Rank all findings in BOTH Naive CVSS Order and True Risk Order,
  * computing each finding's rank shift so the UI can show why raw CVSS misleads.
  */
-export function rankFindings(findings, activeSwitches, triageMap, sortMode = "true_risk") {
+function rankFindings(findings, activeSwitches, triageMap, sortMode = "true_risk") {
   const evaluated = findings.map((f) => evaluateFinding(f, activeSwitches, triageMap));
 
   const naiveSorted = [...evaluated].sort((a, b) => b.cvss - a.cvss || a.id.localeCompare(b.id));
@@ -171,7 +173,7 @@ export function rankFindings(findings, activeSwitches, triageMap, sortMode = "tr
 /**
  * Aggregate bank-wide posture metrics for the top telemetry strip.
  */
-export function computeBankPosture(rankedFindings) {
+function computeBankPosture(rankedFindings) {
   const active = rankedFindings.filter((f) => !f.isFalsePositive);
   const openCount = active.filter((f) => f.status === "open" || f.status === "reduced").length;
   const blockedCount = active.filter((f) => f.status === "blocked").length;
@@ -184,3 +186,10 @@ export function computeBankPosture(rankedFindings) {
 
   return { avgRisk, openCount, blockedCount, falsePositives, act854Triggers };
 }
+
+  window.VERDICT = Object.assign(window.VERDICT || {}, {
+    evaluateFinding,
+    rankFindings,
+    computeBankPosture
+  });
+})();

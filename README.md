@@ -21,6 +21,6 @@ VERDICT/
 
 ## Live Demo & Local Run
 - **Live Demo:** https://cqy2682.github.io/VERDICT/
-- **Local:** Run any static server from the repo root (e.g. `python3 -m http.server 4173`) and open `http://localhost:4173`.
+- **Offline / Local:** Double-click `index.html` directly in any browser—no server or build step required.
 
 > All bank names, accounts, CVEs, logs, and telemetry in this repository are **100% synthetic** for educational and portfolio demonstration purposes.
