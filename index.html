@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDICT — Amanah Digital Bank MY Risk &amp; Act 854 Simulator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f5c4d'%3E%3Cpath d='M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z'/%3E%3C/svg%3E">
+  <meta name="description" content="Interactive vulnerability prioritization, live attack-path simulation, Agentic AI risk analysis, and Malaysia Cyber Security Act 2024 (Act 854) NCII compliance simulator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Institutional Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">VERDICT</h1>
+          <p class="brand-sub">Amanah Digital Bank MY · Vulnerability &amp; Act 854 simulator</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Bank security posture">
+        <div class="kpi-item">
+          <span class="kpi-label">Residual risk</span>
+          <span class="kpi-value" id="kpi-risk">--</span>
+        </div>
+        <div class="kpi-divider" aria-hidden="true"></div>
+        <div class="kpi-item">
+          <span class="kpi-label">Open exposures</span>
+          <span class="kpi-value" id="kpi-open">--</span>
+        </div>
+        <div class="kpi-divider" aria-hidden="true"></div>
+        <div class="kpi-item">
+          <span class="kpi-label">Act 854 triggers</span>
+          <span class="kpi-value" id="kpi-act854">--</span>
+        </div>
+        <div class="kpi-divider" aria-hidden="true"></div>
+        <div class="kpi-item">
+          <span class="kpi-label">False positives</span>
+          <span class="kpi-value" id="kpi-fp">--</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="btn-reset">Reset controls</button>
+        <button type="button" class="btn btn-primary" id="btn-export">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Export client brief
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Zone Interactive Workspace -->
+    <main class="workspace">
+      <!-- Zone 1: Left Finding Queue -->
+      <section class="panel queue-panel" aria-label="Finding queue">
+        <div class="panel-header">
+          <div class="panel-heading-row">
+            <h2 class="panel-title">Finding queue</h2>
+            <span class="panel-count" id="queue-count">8 findings</span>
+          </div>
+
+          <div class="sort-toggle" role="tablist" aria-label="Prioritization order">
+            <button type="button" class="sort-btn is-active" id="sort-true-risk" role="tab" aria-selected="true">True risk order</button>
+            <button type="button" class="sort-btn" id="sort-naive-cvss" role="tab" aria-selected="false">Naive CVSS order</button>
+          </div>
+
+          <div class="domain-filters" role="group" aria-label="Filter by domain">
+            <button type="button" class="filter-chip is-active" data-domain="All">All</button>
+            <button type="button" class="filter-chip" data-domain="Web">Web</button>
+            <button type="button" class="filter-chip" data-domain="Infra">Infra</button>
+            <button type="button" class="filter-chip" data-domain="Agentic AI">Agentic AI</button>
+          </div>
+        </div>
+
+        <div class="sort-callout" id="sort-callout">
+          Ranking by exposure, NCII asset criticality, exploitability, and active controls.
+        </div>
+
+        <ul class="finding-list" id="finding-list" role="listbox" aria-label="Security findings"></ul>
+      </section>
+
+      <!-- Zone 2: Center Live Playable Bank Map + Defense Switches -->
+      <section class="panel map-panel" aria-label="Bank architecture simulator">
+        <div class="map-header">
+          <div>
+            <h2 class="panel-title" id="map-finding-title">Select a finding</h2>
+            <p class="map-subtitle" id="map-finding-asset">Amanah Digital Bank MY topology</p>
+          </div>
+          <div class="map-controls">
+            <span class="sim-state-pill" id="sim-state-badge">Ready</span>
+            <button type="button" class="btn btn-primary" id="btn-simulate">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Simulate attack
+            </button>
+          </div>
+        </div>
+
+        <!-- Playable SVG Bank Architecture Map -->
+        <div class="topology-stage">
+          <svg id="bank-map" class="bank-svg" viewBox="0 0 760 368" role="img" aria-label="Amanah Digital Bank MY network and AI architecture diagram">
+            <!-- Architectural zone backdrops -->
+            <g class="zone-layer">
+              <rect x="12" y="16" width="128" height="336" rx="8" class="zone-box zone-external"/>
+              <text x="24" y="36" class="zone-label">Public</text>
+
+              <rect x="156" y="16" width="158" height="336" rx="8" class="zone-box zone-dmz"/>
+              <text x="168" y="36" class="zone-label">DMZ &amp; edge</text>
+
+              <rect x="330" y="16" width="198" height="336" rx="8" class="zone-box zone-app"/>
+              <text x="342" y="36" class="zone-label">Application &amp; AI tier</text>
+
+              <rect x="544" y="16" width="204" height="228" rx="8" class="zone-box zone-core"/>
+              <text x="556" y="36" class="zone-label">Restricted NCII core</text>
+
+              <rect x="544" y="256" width="204" height="96" rx="8" class="zone-box zone-isolated"/>
+              <text x="556" y="274" class="zone-label">Isolated back-office VLAN</text>
+            </g>
+
+            <!-- Dynamic layers populated by js/app.js -->
+            <g id="map-edges"></g>
+            <g id="map-active-path"></g>
+            <g id="map-nodes"></g>
+            <g id="map-packet-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Live Step-by-Step Attack Trace -->
+        <div class="trace-box" aria-live="polite">
+          <div class="trace-header">
+            <span class="trace-title">Live attack trace</span>
+            <span class="trace-outcome" id="trace-outcome">Press Simulate attack to trace hops</span>
+          </div>
+          <ol class="trace-steps" id="trace-steps"></ol>
+        </div>
+
+        <!-- Tactile Defense Switches -->
+        <div class="switches-section">
+          <div class="switches-header">
+            <h3 class="section-label">Defense switches</h3>
+            <span class="switches-hint">Toggle controls to block attack paths and recalculate risk live</span>
+          </div>
+          <div class="switches-grid" id="defense-switches"></div>
+        </div>
+      </section>
+
+      <!-- Zone 3: Right Evidence, Risk Math & Malaysia Compliance Drawer -->
+      <aside class="panel drawer-panel" aria-label="Evidence, risk math, and compliance details">
+        <div class="drawer-scroll">
+          <!-- Verdict & Analyst Triage -->
+          <div class="drawer-block">
+            <div class="drawer-top-meta">
+              <span class="mono-id" id="detail-id">F-01</span>
+              <span class="status-tag" id="detail-status">Open</span>
+            </div>
+            <p class="detail-summary" id="detail-summary"></p>
+
+            <div class="triage-bar" role="group" aria-label="Analyst verdict">
+              <button type="button" class="triage-btn" id="btn-mark-tp">Confirm true positive</button>
+              <button type="button" class="triage-btn" id="btn-mark-fp">Mark false positive</button>
+            </div>
+            <p class="interview-note" id="detail-interview-hook"></p>
+          </div>
+
+          <!-- Transparent Risk Math -->
+          <div class="drawer-block">
+            <div class="block-heading-row">
+              <h3 class="section-label">Risk calculation</h3>
+              <span class="math-total" id="detail-risk-total">-- / 100</span>
+            </div>
+            <div class="math-grid" id="detail-math-grid"></div>
+            <p class="math-formula-line" id="detail-formula-line"></p>
+          </div>
+
+          <!-- Malaysia Act 854 & Standards -->
+          <div class="drawer-block">
+            <div class="block-heading-row">
+              <h3 class="section-label">Malaysia Act 854 &amp; standards</h3>
+              <span class="act-badge" id="detail-act-badge">--</span>
+            </div>
+            <div class="act-card" id="detail-act-card">
+              <p class="act-timeline" id="detail-act-timeline"></p>
+              <p class="act-detail" id="detail-act-detail"></p>
+            </div>
+            <dl class="standards-list">
+              <div class="standard-row">
+                <dt>OWASP</dt>
+                <dd id="detail-owasp">--</dd>
+              </div>
+              <div class="standard-row">
+                <dt>MITRE ATT&amp;CK</dt>
+                <dd id="detail-mitre">--</dd>
+              </div>
+              <div class="standard-row">
+                <dt>CVSS vector</dt>
+                <dd class="mono-sm" id="detail-cvss-vector">--</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Sanitized Evidence Log -->
+          <div class="drawer-block">
+            <h3 class="section-label">Sanitized proof log</h3>
+            <pre class="evidence-pre" id="detail-evidence"></pre>
+          </div>
+
+          <!-- Remediation -->
+          <div class="drawer-block">
+            <h3 class="section-label">Recommended remediation</h3>
+            <p class="remediation-text" id="detail-remediation"></p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Export Client Brief Modal -->
+  <div class="modal-backdrop" id="export-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="panel-title" id="modal-title">Executive client brief</h2>
+          <p class="map-subtitle">Generated from your current triage verdicts and active defense controls</p>
+        </div>
+        <button type="button" class="icon-close" id="btn-close-modal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre class="brief-preview" id="brief-preview"></pre>
+      </div>
+      <div class="modal-footer">
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        <button type="button" class="btn btn-secondary" id="btn-copy-brief">Copy markdown</button>
+        <button type="button" class="btn btn-primary" id="btn-download-brief">Download .md</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
