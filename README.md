@@ -1,3 +1,7 @@
+
+
+Uploading portfolio_live_demo.mp4…
+
 # VERDICT — Vulnerability Prioritization, Attack-Path & Act 854 Simulator
 
 An interactive, 100% client-side security risk simulator built for a fictional Malaysian digital bank (**Amanah Digital Bank MY**). Zero backend, zero paid API keys, offline-first, and ready to host free on **GitHub Pages**.
