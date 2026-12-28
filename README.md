@@ -1,10 +1,12 @@
-
-
-
-
 # VERDICT — Vulnerability Prioritization, Attack-Path & Act 854 Simulator
 
-An interactive, 100% client-side security risk simulator built for a fictional Malaysian digital bank (**Amanah Digital Bank MY**). Zero backend, zero paid API keys, offline-first, and ready to host free on **GitHub Pages**.
+An interactive, 100% client-side security risk simulator built for a fictional Malaysian digital bank (**Amanah Digital Bank MY**). Zero backend, zero paid API keys, offline-first, and hosted free on **GitHub Pages**.
+
+- **Play Live:** https://cqy2682.github.io/VERDICT/
+
+## Live Demo Video
+
+https://github.com/user-attachments/assets/b05d38cc-d499-4bd7-a385-f4769fb145bc
 
 ## What It Demonstrates
 - **Risk-Based Prioritization vs. Raw CVSS:** Toggle between **True Risk Order** and **Naive CVSS Order** to see why an isolated CVSS 9.8 print spooler bug drops below internet-facing SQLi, BOLA, and Agentic AI flaws.
@@ -21,11 +23,7 @@ VERDICT/
 ├── data/findings.js    # 8 synthetic findings, bank topology, and 4 defense switches
 ├── js/riskEngine.js    # Transparent risk math & Malaysia Act 854 compliance engine
 └── js/app.js           # Interactive UI controller, attack playback, and brief exporter
-`
-
-https://github.com/user-attachments/assets/b05d38cc-d499-4bd7-a385-f4769fb145bc
-
-``
+```
 
 ## Live Demo & Local Run
 - **Live Demo:** https://cqy2682.github.io/VERDICT/
